@@ -1,0 +1,19 @@
+services:
+  music-server:
+    build: .
+    container_name: music-server
+    ports:
+      - "${PORT:-3016}:3016"
+    volumes:
+      - type: bind
+        source: E:\MusicServer\music
+        target: /data/music
+      - type: bind
+        source: E:\MusicServer\temp
+        target: /data/temp
+      - type: bind
+        source: E:\MusicServer\metadata
+        target: /data/metadata
+    env_file:
+      - .env
+    restart: unless-stopped
